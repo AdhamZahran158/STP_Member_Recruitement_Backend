@@ -1,5 +1,5 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
+// This is your Prisma schema file.
+// The database schema is intentionally not migrated as part of this change.
 
 generator client {
   provider      = "prisma-client-js"
@@ -12,36 +12,25 @@ datasource db {
 }
 
 model Applicant {
-  id                                   Int          @id @default(autoincrement())
-
-  name                                 String
-  email                                String
-  phone                                String
-  gender                               Gender
-  university                           String
-  faculty                              String
-  academic_year                        AcademicYear
-  linkedIn_link                        String
-
-  been_a_part_of_STP_before            Boolean
-  previous_committee_Team              String?
-  previous_position_role               String?
-
-  committee                            Committee
-
-  brief_about_experience               String
-  key_achievement                      String
-  why_interested                       String
-  skills_aim_to_gain                   String
-
-  questions                            String?
-
-  createdAt                            DateTime     @default(now())
-}
-
-enum Gender {
-  MALE
-  FEMALE
+  id                                Int      @id @default(autoincrement())
+  name                              String
+  phone                             String
+  whatsapp_number                   String?
+  email                             String
+  university                        String
+  faculty                           String
+  department                        String
+  academic_year                     AcademicYear
+  heard_about_stp                   String
+  why_join_stp                      String
+  has_student_activities_experience Boolean
+  student_activities_experience     String?
+  first_committee                   Committee
+  second_committee                  Committee
+  learning_goals                    String
+  currently_in_other_activities     Boolean
+  additional_information            String?
+  createdAt                         DateTime @default(now())
 }
 
 enum AcademicYear {
@@ -54,23 +43,21 @@ enum AcademicYear {
 }
 
 enum Committee {
-  SUPPLY_CHAIN
-  DCR
+  BUSINESS_DEVELOPMENT
   PUBLIC_RELATIONS
-  BUSINESS_DEVELOPMENT_EXTERNAL
   ACADEMIC_RELATIONS
-  ENGINEERING
-  FILM_MAKING
-  BUSINESS_DEVELOPMENT_AC
-  PIONEERS
-  PEOPLE_AND_CULTURE
-  QC
-  TECHNICAL
-  MOBILE
-  FRONTEND_WEB
-  BACKEND
+  GRAPHIC_DESIGN
   MARKETING
   PHOTOGRAPHY
   VIDEO_EDITING
-  GRAPHIC_DESIGN
+  STARTUPS
+  ROBOTICS
+  PERSONAL_DEVELOPMENT
+  FILM_MAKING
+  SUPPLY_CHAIN
+  DCR
+  FRONTEND
+  BACKEND
+  PEOPLE_AND_CULTURE
+  QUALITY_CONTROL
 }

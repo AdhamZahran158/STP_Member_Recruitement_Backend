@@ -1,5 +1,4 @@
 // This is your Prisma schema file.
-// The database schema is intentionally not migrated as part of this change.
 
 generator client {
   provider      = "prisma-client-js"
@@ -60,4 +59,7 @@ enum Committee {
   BACKEND
   PEOPLE_AND_CULTURE
   QUALITY_CONTROL
+  EMBEDDED_FIRMWARE
+  EMBEDDED_AI
+  AGENTIC_AI
 }
